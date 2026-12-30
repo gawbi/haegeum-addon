@@ -1,0 +1,22 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: CPU용 PyTorch 설치
+        run: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: 나머지 의존성 설치 (requirements.txt 고정 버전)
+        run: pip install -r requirements.txt
+      - name: 단위 테스트 (ROS2 불필요)
+        run: python -m pytest tests -q -rs

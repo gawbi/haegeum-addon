@@ -196,7 +196,7 @@ Red Agent는 APT(지능형 지속 위협) 구조를 모사한 **4단계 캠페�
 ```bash
 git clone https://github.com/gawbi/haegeum-addon.git && cd haegeum-addon
 pip install -r requirements.txt
-make test          # 테스트 106개 (약 5초)
+make test          # 테스트 133개 (약 5초)
 make benchmark     # 추론 지연 측정
 ```
 
@@ -232,7 +232,9 @@ make docker-test            # 컨테이너에서 make test
 
 ### 테스트
 
-`tests/` 에 pytest 기준 **106개 케이스**가 있습니다. 데이터·가중치만 있으면 되고
+[![test](https://github.com/gawbi/haegeum-addon/actions/workflows/test.yml/badge.svg)](https://github.com/gawbi/haegeum-addon/actions/workflows/test.yml)
+
+`tests/` 에 pytest 기준 **133개 케이스**가 있습니다(2026-12-30에 깨끗한 환경에서 다시 세어 133개 모두 통과. 예전에 적은 106개는 제로데이 공격 테스트를 더하기 전 숫자입니다). 푸시마다 GitHub Actions가 같은 테스트를 돌립니다. 데이터·가중치만 있으면 되고
 ROS2 없이 돌며, 호스트(Python 3.14.3)와 Docker 이미지(Python 3.12) 양쪽에서 전부
 통과합니다. 실행 시간은 약 5초입니다.
 
@@ -270,7 +272,7 @@ haegeum-addon/
 ├── analysis/
 │   ├── threshold_selection.py # ROC/AUC 기반 임계값 선택 근거 + Recall 원인 분해
 │   └── threshold_results.json # 임계값 분석 실측 원시 결과
-├── tests/                     # pytest 단위 테스트 106개 (ROS2 불필요)
+├── tests/                     # pytest 단위 테스트 133개 (ROS2 불필요)
 │   ├── conftest.py            # 모델/데이터 픽스처 (ROS2 스텁 경유 로드)
 │   ├── test_model_loading.py  # VAE 로드·출력 형상·설정 정합성
 │   ├── test_reconstruction_error.py  # 이상 점수 계산의 정확성
@@ -354,7 +356,7 @@ ros2 run haegeum_addon sensor_publisher --ros-args -p platform:=ugv
 - **XAI**: 피처별 재구성 오차 기여도 분석, SHAP (KernelExplainer)
 - **경량화/프로파일링**: PyTorch 동적 양자화(qint8), 지연시간 분위수(p50/p95/p99) 측정
 - **재현성**: Docker (CPU), Makefile, 버전 고정 requirements, 시드 고정 유틸
-- **테스트**: pytest 106 케이스 (ROS2 스텁 경유, 호스트·컨테이너 양쪽 통과)
+- **테스트**: pytest 133 케이스 (ROS2 스텁 경유, 호스트·컨테이너 양쪽 통과)
 - **위협 모델링**: MITRE ATT&CK for ICS, STANAG 4586 시나리오 매핑
 - **평가**: Precision / Recall / F1, ROC·AUC, 임계값 선택 기준 비교(Youden's J / 목표 FPR / F1 최대 / 비용 최소), 탐지 지연(ms), 혼동행렬, FP/FN 피처 분포
 
